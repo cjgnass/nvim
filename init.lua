@@ -12,6 +12,33 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 		os.exit(1)
 	end
 end
+vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" })
+vim.api.nvim_set_hl(0, "SignColumn", { bg = "none" })
+vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = "none" })
+local function transparent_background()
+    local groups = {
+        "Normal",
+        "NormalNC",
+        "NormalFloat",
+        "SignColumn",
+        "EndOfBuffer",
+        "FoldColumn",
+        "LineNr",
+        "NeoTreeNormal",
+        "NeoTreeNormalNC",
+    }
+
+    for _, group in ipairs(groups) do
+        vim.api.nvim_set_hl(0, group, { bg = "none" })
+    end
+end
+
+-- vim.api.nvim_create_autocmd("ColorScheme", {
+--     callback = transparent_background,
+-- })
+
+-- transparent_background()
 vim.opt.rtp:prepend(lazypath)
 vim.g.mapleader = " "
 vim.opt.number = true
@@ -27,8 +54,7 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
 require("lazy").setup("plugins")
-vim.cmd.colorscheme("tokyonight")
--- vim.cmd("colorscheme github_dark_default")
+vim.cmd.colorscheme("github_dark_high_contrast")
 vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]])
 vim.keymap.set("t", "<C-q>", [[<C-\><C-n><cmd>bd!<CR>]])
 vim.keymap.set("n", "<leader>sv", "<cmd>vsplit<CR>", { desc = "Vertical split" })
