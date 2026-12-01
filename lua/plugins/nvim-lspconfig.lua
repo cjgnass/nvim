@@ -5,7 +5,7 @@ return {
 	},
 	config = function()
 		require("mason-lspconfig").setup({
-			ensure_installed = { "clangd", "pyright", "neocmake", "rust_analyzer", "ast_grep", "ols" },
+			ensure_installed = { "clangd", "pyright", "neocmake", "rust_analyzer", "ast_grep", "ols", "lua_ls" },
 		})
 		vim.lsp.config("pyright", {
 			settings = {

@@ -17,28 +17,28 @@ vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" })
 vim.api.nvim_set_hl(0, "SignColumn", { bg = "none" })
 vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = "none" })
 local function transparent_background()
-    local groups = {
-        "Normal",
-        "NormalNC",
-        "NormalFloat",
-        "SignColumn",
-        "EndOfBuffer",
-        "FoldColumn",
-        "LineNr",
-        "NeoTreeNormal",
-        "NeoTreeNormalNC",
-    }
+	local groups = {
+		"Normal",
+		"NormalNC",
+		"NormalFloat",
+		"SignColumn",
+		"EndOfBuffer",
+		"FoldColumn",
+		"LineNr",
+		"NeoTreeNormal",
+		"NeoTreeNormalNC",
+	}
 
-    for _, group in ipairs(groups) do
-        vim.api.nvim_set_hl(0, group, { bg = "none" })
-    end
+	for _, group in ipairs(groups) do
+		vim.api.nvim_set_hl(0, group, { bg = "none" })
+	end
 end
 
--- vim.api.nvim_create_autocmd("ColorScheme", {
---     callback = transparent_background,
--- })
+vim.api.nvim_create_autocmd("ColorScheme", {
+	callback = transparent_background,
+})
+transparent_background()
 
--- transparent_background()
 vim.opt.rtp:prepend(lazypath)
 vim.g.mapleader = " "
 vim.opt.number = true
@@ -54,7 +54,10 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
 require("lazy").setup("plugins")
-vim.cmd.colorscheme("github_dark_high_contrast")
+vim.cmd.colorscheme("tokyodark")
+vim.keymap.set("i", "<C-BS>", "<C-w>", {
+	desc = "Delete previous word",
+})
 vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]])
 vim.keymap.set("t", "<C-q>", [[<C-\><C-n><cmd>bd!<CR>]])
 vim.keymap.set("n", "<leader>sv", "<cmd>vsplit<CR>", { desc = "Vertical split" })
@@ -73,16 +76,22 @@ end, { desc = "Close all other buffers" })
 for i = 1, 9 do
 	vim.keymap.set("n", "<leader>" .. i, "<Cmd>BufferLineGoToBuffer " .. i .. "<CR>", { desc = "Go to buffer " .. i })
 end
-vim.keymap.set("n", "<leader>sd", function()
-	vim.diagnostic.open_float({ scope = "line" })
-end, { desc = "Show diagnostic" })
-vim.keymap.set("n", "<leader>td", function()
+vim.keymap.set("n", "td", function()
 	vim.diagnostic.enable(not vim.diagnostic.is_enabled())
-end, { desc = "Toggle diagnostic" })
+end, { desc = "Toggle Diagnostics" })
+vim.keymap.set("n", "gh", function()
+	local winid = vim.diagnostic.open_float({
+		scope = "cursor",
+		focusable = true,
+		border = "rounded",
+	})
+	if not winid then
+		vim.lsp.buf.hover()
+	end
+end, { desc = "Diagnostic or LSP Hover" })
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "LSP Go to Definition" })
 vim.keymap.set("n", "gr", vim.lsp.buf.references, { desc = "LSP References" })
 vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "LSP Implementation" })
-vim.keymap.set("n", "gh", vim.lsp.buf.hover, { desc = "LSP Hover" })
 vim.keymap.set("n", "gp", function()
 	vim.diagnostic.jump({ count = 1 })
 end, { desc = "Go to diagnostic" })
