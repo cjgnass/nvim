@@ -16,28 +16,28 @@ vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
 vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" })
 vim.api.nvim_set_hl(0, "SignColumn", { bg = "none" })
 vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = "none" })
-local function transparent_background()
-	local groups = {
-		"Normal",
-		"NormalNC",
-		"NormalFloat",
-		"SignColumn",
-		"EndOfBuffer",
-		"FoldColumn",
-		"LineNr",
-		"NeoTreeNormal",
-		"NeoTreeNormalNC",
-	}
+-- local function transparent_background()
+-- 	local groups = {
+-- 		"Normal",
+-- 		"NormalNC",
+-- 		"NormalFloat",
+-- 		"SignColumn",
+-- 		"EndOfBuffer",
+-- 		"FoldColumn",
+-- 		"LineNr",
+-- 		"NeoTreeNormal",
+-- 		"NeoTreeNormalNC",
+-- 	}
+--
+-- 	for _, group in ipairs(groups) do
+-- 		vim.api.nvim_set_hl(0, group, { bg = "none" })
+-- 	end
+-- end
 
-	for _, group in ipairs(groups) do
-		vim.api.nvim_set_hl(0, group, { bg = "none" })
-	end
-end
-
-vim.api.nvim_create_autocmd("ColorScheme", {
-	callback = transparent_background,
-})
-transparent_background()
+-- vim.api.nvim_create_autocmd("ColorScheme", {
+-- 	callback = transparent_background,
+-- })
+-- transparent_background()
 
 vim.opt.rtp:prepend(lazypath)
 vim.g.mapleader = " "
@@ -55,7 +55,8 @@ vim.opt.smartcase = true
 
 require("lazy").setup("plugins")
 vim.cmd.colorscheme("tokyodark")
-vim.keymap.set("i", "<C-BS>", "<C-w>", {
+
+vim.keymap.set("i", "<A-BS>", "<C-w>", {
 	desc = "Delete previous word",
 })
 vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]])
